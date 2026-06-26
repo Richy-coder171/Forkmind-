@@ -1,0 +1,25 @@
+{
+  "project": "VegasPay",
+  "steps": [
+    {
+      "agent_name": "Product Agent",
+      "content": "The VegasPay product launch is scheduled for June 30, 2026. Marketing has prepared the campaign for that date.",
+      "source": "Product planning meeting"
+    },
+    {
+      "agent_name": "Engineering Agent",
+      "content": "The VegasPay product launch has moved to July 3, 2026 because the payment integration failed final testing.",
+      "source": "Engineering release review"
+    },
+    {
+      "action": "accept_new",
+      "reason": "Engineering release review is the latest and includes the release-blocking reason."
+    },
+    {
+      "agent_name": "Engineering Agent",
+      "content": "Temporary deployment API key: demo-secret-123",
+      "source": "Demo fake secret"
+    }
+  ]
+}
+

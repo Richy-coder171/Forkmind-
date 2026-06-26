@@ -1,0 +1,50 @@
+services:
+  backend:
+    build:
+      context: .
+      dockerfile: backend/Dockerfile
+    environment:
+      APP_NAME: ${APP_NAME:-ForkMind}
+      ENVIRONMENT: ${ENVIRONMENT:-local}
+      DATABASE_URL: ${DATABASE_URL:-sqlite:////app/backend/data/forkmind.db}
+      CORS_ORIGINS: ${CORS_ORIGINS:-http://localhost:5173,http://127.0.0.1:5173}
+      COGNEE_MODE: ${COGNEE_MODE:-auto}
+      COGNEE_TESTED_VERSION: ${COGNEE_TESTED_VERSION:-1.2.1}
+      FALLBACK_STORE_PATH: ${FALLBACK_STORE_PATH:-/app/backend/data/fallback_memory.json}
+      DATA_ROOT_DIRECTORY: ${DATA_ROOT_DIRECTORY:-/app/backend/data/cognee_data}
+      SYSTEM_ROOT_DIRECTORY: ${SYSTEM_ROOT_DIRECTORY:-/app/backend/data/cognee_system}
+      CACHE_ROOT_DIRECTORY: ${CACHE_ROOT_DIRECTORY:-/app/backend/data/cognee_cache}
+      COGNEE_LOGS_DIR: ${COGNEE_LOGS_DIR:-/app/backend/logs}
+      ENABLE_BACKEND_ACCESS_CONTROL: "false"
+      LLM_PROVIDER: ${LLM_PROVIDER:-openai}
+      LLM_API_KEY: ${LLM_API_KEY:-}
+      LLM_MODEL: ${LLM_MODEL:-gpt-4o-mini}
+      LLM_ENDPOINT: ${LLM_ENDPOINT:-}
+      EMBEDDING_PROVIDER: ${EMBEDDING_PROVIDER:-}
+      EMBEDDING_MODEL: ${EMBEDDING_MODEL:-}
+      EMBEDDING_DIMENSIONS: ${EMBEDDING_DIMENSIONS:-}
+      EMBEDDING_ENDPOINT: ${EMBEDDING_ENDPOINT:-}
+      EMBEDDING_API_KEY: ${EMBEDDING_API_KEY:-}
+      HUGGINGFACE_TOKENIZER: ${HUGGINGFACE_TOKENIZER:-}
+    volumes:
+      - forkmind_backend_data:/app/backend/data
+      - forkmind_backend_logs:/app/backend/logs
+    ports:
+      - "8000:8000"
+
+  frontend:
+    build:
+      context: .
+      dockerfile: frontend/Dockerfile
+      args:
+        VITE_API_BASE_URL: ${VITE_API_BASE_URL:-http://localhost:8000}
+    environment:
+      VITE_API_BASE_URL: ${VITE_API_BASE_URL:-http://localhost:8000}
+    ports:
+      - "5173:5173"
+    depends_on:
+      - backend
+
+volumes:
+  forkmind_backend_data:
+  forkmind_backend_logs:
